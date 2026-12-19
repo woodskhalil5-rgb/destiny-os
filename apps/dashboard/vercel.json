@@ -35,6 +35,10 @@
     {
       "source": "/ask/:slug",
       "destination": "/ask"
+    },
+    {
+      "source": "/deal/:t",
+      "destination": "/deal"
     }
   ]
 }
