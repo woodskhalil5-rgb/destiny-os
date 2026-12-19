@@ -1788,7 +1788,7 @@ async function start(){
   if (isAdmin) me.businesses = me.businesses.filter(b => b.slug !== "demo-review" && !/^demo roofing/i.test(b.name));
   const optOf = b => `<option value="${b.id}">${esc(b.name)}${b.status === "live" ? "" : b.status === "paused" ? " (paused)" : " (not started)"}</option>`;
   const hq = me.businesses.filter(b => b.slug === "destiny-hq"), rest = me.businesses.filter(b => b.slug !== "destiny-hq");
-  const OWN = ["destiny-os", "jhp", "bid-desk", "dmg-nigeria"]; // Khalil's own businesses; everything else is a client account
+  const OWN = ["acquisition", "destiny-os", "jhp", "bid-desk", "dmg-nigeria"]; // Khalil's own businesses; everything else is a client account
   const mine = rest.filter(b => OWN.includes(b.slug)), setup = rest.filter(b => !OWN.includes(b.slug));
   const opts = isAdmin && setup.length && mine.length
     ? hq.map(optOf).join("") + `<option disabled>──── MY BUSINESSES ────</option>${mine.map(optOf).join("")}<option disabled>──── CLIENT ACCOUNTS ────</option>${setup.map(optOf).join("")}`
