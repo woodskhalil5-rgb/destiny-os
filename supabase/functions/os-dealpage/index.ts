@@ -1,4 +1,4 @@
-// os-dealpage: the public deal page for a house Destiny Acquisitions is selling (dispositions). GET ?t=<token> returns
+// os-dealpage: the public deal page for a house Destiny Acquisitions is selling (dispositions). GET ?t=<token> (a deal) or ?p=<token> (a buyer's plan) returns
 // only what buyers and co-signers should see: town, price, terms, rent, specs, the summary and photos (short-lived links).
 // A page exists only while the house is being marketed and the record has data.deal_page_token. Self-contained.
 import postgres from "npm:postgres@3.4.5";
@@ -12,7 +12,20 @@ const SHOWN = ["under contract", "marketing", "buyer committed", "co-signer sign
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
-  const t = new URL(req.url).searchParams.get("t")?.trim() ?? "";
+  const u = new URL(req.url);
+  const pt = u.searchParams.get("p")?.trim() ?? "";
+  if (pt) {
+    // A buyer's plan until refinance: what to set aside each month until the second rental covers the first house.
+    if (!/^[a-f0-9]{24,64}$/.test(pt)) return json({ error: "This plan isn't available." }, 404);
+    const [b] = await sql`select r.title, r.data, bz.name as biz from os.records r join os.businesses bz on bz.id = r.business_id and bz.status <> 'archived'
+      where r.type = 'buyer' and r.data->>'plan_token' = ${pt}`;
+    if (!b) return json({ error: "This plan isn't available." }, 404);
+    const d = b.data ?? {}, g = (k: string) => (d[k] === "" || d[k] == null ? null : d[k]);
+    return json({ business: b.biz, name: String(b.title ?? "").split(" ")[0], monthly_gap: g("plan_monthly_gap"), second_rental_cash_flow: g("plan_second_rental_cash_flow"),
+      months_to_second: g("plan_months_to_second"), refi_date: g("plan_refi_date"), reserve_needed: g("plan_reserve_needed"),
+      monthly_set_aside: g("plan_monthly_set_aside"), steps: Array.isArray(d.plan_steps) ? d.plan_steps.slice(0, 12) : [], updated: g("plan_updated") });
+  }
+  const t = u.searchParams.get("t")?.trim() ?? "";
   if (!/^[a-f0-9]{24,64}$/.test(t)) return json({ error: "This deal isn't available." }, 404);
   const [r] = await sql`select r.id, r.business_id, r.status, r.title, r.data, b.name as biz,
       c.config->'owner'->>'email' as owner_email

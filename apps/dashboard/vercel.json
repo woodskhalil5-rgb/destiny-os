@@ -39,6 +39,10 @@
     {
       "source": "/deal/:t",
       "destination": "/deal"
+    },
+    {
+      "source": "/plan/:p",
+      "destination": "/plan"
     }
   ]
 }
