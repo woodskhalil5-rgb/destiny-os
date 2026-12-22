@@ -43,6 +43,10 @@
     {
       "source": "/plan/:p",
       "destination": "/plan"
+    },
+    {
+      "source": "/credit/:c",
+      "destination": "/credit"
     }
   ]
 }

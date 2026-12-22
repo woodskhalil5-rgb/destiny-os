@@ -1,4 +1,5 @@
-// os-dealpage: the public deal page for a house Destiny Acquisitions is selling (dispositions). GET ?t=<token> (a deal) or ?p=<token> (a buyer's plan) returns
+// os-dealpage: the public deal page for a house Destiny Acquisitions is selling (dispositions). GET ?t=<token> (a deal), ?p=<token> (a buyer's plan)
+// or ?c=<token> (a sponsor-program member's credit plan) returns
 // only what buyers and co-signers should see: town, price, terms, rent, specs, the summary and photos (short-lived links).
 // A page exists only while the house is being marketed and the record has data.deal_page_token. Self-contained.
 import postgres from "npm:postgres@3.4.5";
@@ -13,6 +14,18 @@ const SHOWN = ["under contract", "marketing", "buyer committed", "co-signer sign
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
   const u = new URL(req.url);
+  const ct = u.searchParams.get("c")?.trim() ?? "";
+  if (ct) {
+    // A sponsor-program member's credit-building plan (free education; they do every step themselves).
+    if (!/^[a-f0-9]{24,64}$/.test(ct)) return json({ error: "This plan isn't available." }, 404);
+    const [m] = await sql`select r.title, r.status, r.data, bz.name as biz from os.records r join os.businesses bz on bz.id = r.business_id and bz.status <> 'archived'
+      where r.type = 'sponsor' and r.status <> 'inactive' and r.data->>'credit_token' = ${ct}`;
+    if (!m) return json({ error: "This plan isn't available." }, 404);
+    const d = m.data ?? {}, g = (k: string) => (d[k] === "" || d[k] == null ? null : d[k]);
+    return json({ business: m.biz, status: m.status, name: String(m.title ?? "").split(" ")[0], score_start: g("score_start"), score_now: g("score_now"),
+      score_target: g("score_target"), target_date: g("target_date"), next_checkin: g("next_checkin"),
+      steps: Array.isArray(d.credit_steps) ? d.credit_steps.slice(0, 15) : [], updated: g("credit_updated") });
+  }
   const pt = u.searchParams.get("p")?.trim() ?? "";
   if (pt) {
     // A buyer's plan until refinance: what to set aside each month until the second rental covers the first house.

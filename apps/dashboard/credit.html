@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+
+<title>Your credit plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f5f2; --surface:#ffffff; --sunk:#eef1ed; --ink:#18222d; --soft:#3c4854; --muted:#68737e; --line:#dfe4de;
+  --go:#106b55; --go-ink:#ffffff; --go-tint:#e3f1ec; --bad:#b42318; --bad-tint:#fbe9e7; --r-sm:10px; --r:14px; --r-lg:18px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12171c; --surface:#1a2027; --sunk:#151b21; --ink:#e9edf0; --soft:#c3cbd2; --muted:#93a0ab; --line:#2a323a;
+  --go:#4cc7a3; --go-ink:#06231b; --go-tint:#173229; --bad:#ff8a80; --bad-tint:#3a1f1d;
+}}
+:root[data-theme="dark"]{
+  --bg:#12171c; --surface:#1a2027; --sunk:#151b21; --ink:#e9edf0; --soft:#c3cbd2; --muted:#93a0ab; --line:#2a323a;
+  --go:#4cc7a3; --go-ink:#06231b; --go-tint:#173229; --bad:#ff8a80; --bad-tint:#3a1f1d;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--go)}
+main{max-width:620px;margin:0 auto;padding:20px 16px calc(28px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.mark{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:17px;color:var(--ink);text-decoration:none}
+.mark i{width:26px;height:26px;border-radius:8px;background:var(--go);display:grid;place-items:center;color:var(--go-ink);font-style:normal;font-size:14px}
+.biz{color:var(--muted);font-size:14px;font-weight:600;text-align:right}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;display:flex;flex-direction:column;gap:14px}
+.meta{color:var(--muted);font-size:14px}
+h1{margin:0;font-size:22px;line-height:1.25;letter-spacing:-.01em}
+.mail{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.mail .h{padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px;color:var(--soft);display:flex;gap:8px}
+.mail .h b{color:var(--muted);font-weight:600;min-width:56px}
+.text{white-space:pre-wrap;word-wrap:break-word;padding:14px;font-size:16px;color:var(--ink);background:var(--bg)}
+.mail .text{background:transparent}
+.post{border-radius:var(--r)}
+.media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.media.one{grid-template-columns:1fr}
+.media img,.media video{width:100%;border-radius:var(--r-sm);display:block;background:var(--sunk);aspect-ratio:4/3;object-fit:cover}
+.media video{aspect-ratio:9/16;max-height:70vh;object-fit:contain;background:#000}
+.details{font-size:14px;color:var(--soft);display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+.details dt{color:var(--muted)}
+.details dd{margin:0;word-break:break-word}
+.acts{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.btn{font:inherit;font-weight:700;font-size:17px;border:1px solid transparent;border-radius:12px;padding:15px 18px;cursor:pointer;width:100%}
+.btn.go{background:var(--go);color:var(--go-ink)}
+.btn.line{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.6;cursor:default}
+.btn:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+input:not([type=checkbox]),textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px;width:100%;resize:vertical}
+textarea{min-height:110px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--go);flex:none}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--soft)}
+.err{color:var(--bad);background:var(--bad-tint);border-radius:var(--r-sm);padding:12px 14px;font-size:15px}
+.err:empty{display:none}
+.done{text-align:center;padding:30px 20px}
+.done .tick{width:56px;height:56px;border-radius:50%;background:var(--go);color:var(--go-ink);display:grid;place-items:center;font-size:28px;font-weight:800;margin:0 auto 14px}
+.done.back .tick{background:var(--sunk);color:var(--soft)}
+.done h1{margin-bottom:6px}
+.done p{margin:0;color:var(--soft)}
+.fine{color:var(--muted);font-size:14px;text-align:center;margin:16px 0 0}
+.skel{height:220px;border-radius:var(--r-lg);background:linear-gradient(90deg,var(--surface),var(--sunk),var(--surface));background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <div id="view"><div class="skel"></div></div>
+</main>
+<script>
+const API = "https://xicywfiquzqvlulwirln.supabase.co/functions/v1/os-dealpage";
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const usd = (n) => n == null ? "" : isNaN(+String(n).replace(/[$,]/g, "")) ? esc(n) : "$" + Math.round(+String(n).replace(/[$,]/g, "")).toLocaleString("en-US");
+const c = new URLSearchParams(location.search).get("c") || location.pathname.split("/").filter(Boolean)[1] || "";
+fetch(API + "?c=" + encodeURIComponent(c)).then(r => r.json().then(j => ({ok: r.ok, j}))).then(({ok, j}) => {
+  const v = document.getElementById("view");
+  if (!ok) { v.innerHTML = `<article class="card done back"><div class="tick">!</div><h1>Plan not available</h1><p>${esc(j.error || "")}</p></article>`; return; }
+  const rows = [["Score when you started", j.score_start && esc(j.score_start)], ["Score now", j.score_now && esc(j.score_now)],
+    ["Goal", j.score_target && esc(j.score_target)], ["Target date", j.target_date && esc(j.target_date)], ["Next check-in", j.next_checkin && esc(j.next_checkin)]].filter(x => x[1]);
+  v.innerHTML = `<article class="card"><div class="meta">${esc(j.business || "")} · Sponsor program</div><h1>${j.name ? esc(j.name) + ", your" : "Your"} credit plan</h1>
+    ${j.status === "qualified" ? `<div class="text">You reached your goal. We'll reach out about becoming a sponsor.</div>` : ""}
+    <dl class="details">${rows.map(([k, x]) => `<dt>${k}</dt><dd>${x}</dd>`).join("")}</dl>
+    ${j.steps.length ? `<div class="text">${j.steps.map((s, i) => `${i + 1}. ${esc(s)}`).join("\n")}</div>` : ""}
+    <p class="meta" style="margin:0">Free educational guidance, not credit repair or financial advice. You do every step yourself, and results aren't guaranteed. Get your free reports at annualcreditreport.com. Never share your Social Security number or logins with us.</p>
+    ${j.updated ? `<p class="meta" style="margin:0">Updated ${esc(j.updated)}</p>` : ""}</article>`;
+}).catch(() => { document.getElementById("view").innerHTML = `<div class="err">Couldn't load your plan. Try again.</div>`; });
+</script>
+</body>
+</html>
